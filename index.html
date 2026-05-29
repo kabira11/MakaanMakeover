@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makaan Makeover — Interior Design Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ivory: #f7f4ee;
+    --cream: #ede9df;
+    --charcoal: #1a1916;
+    --mid: #5c5a54;
+    --light: #9a9890;
+    --rose: #c4857a;
+    --rose-light: #e8d0cc;
+    --sage: #8a9e8c;
+    --sage-light: #dce6dc;
+    --warm-white: #faf8f4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(247, 244, 238, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(26,25,22,0.08);
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--charcoal);
+  }
+
+  .logo-text span {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul li a {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  nav ul li a:hover { color: var(--charcoal); }
+
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    background: var(--charcoal);
+    padding: 0.6rem 1.4rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--rose); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--rose);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--mid);
+    line-height: 1.8;
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; align-items: center; }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: var(--warm-white);
+    padding: 0.9rem 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rose); }
+
+  .btn-secondary {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    border-bottom: 1px solid var(--light);
+    padding-bottom: 2px;
+    transition: color 0.25s, border-color 0.25s;
+  }
+  .btn-secondary:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+  .hero-right {
+    position: relative;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .hero-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    position: relative;
+  }
+
+  /* architectural grid pattern in hero */
+  .grid-art {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+  }
+
+  .hero-room {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .room-svg { width: 320px; height: 320px; }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 2rem;
+    background: var(--warm-white);
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--rose);
+    z-index: 3;
+  }
+
+  .hero-badge p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  .hero-badge span {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .hero-stats {
+    margin-top: 3rem;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-top: 0.15rem;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--charcoal);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    gap: 0;
+    animation: marquee 22s linear infinite;
+  }
+
+  .marquee-item {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.5);
+    padding: 0 2.5rem;
+  }
+
+  .marquee-dot {
+    color: var(--rose);
+    padding: 0 0.5rem;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 7rem 5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--rose);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .section-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    border-bottom: 1px solid var(--light);
+    padding-bottom: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(26,25,22,0.08);
+  }
+
+  .service-card {
+    background: var(--ivory);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--warm-white); }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: var(--rose);
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 1.25rem;
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.75;
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 7rem 5rem;
+    background: var(--charcoal);
+    color: var(--ivory);
+  }
+
+  .process .section-tag { color: var(--rose); }
+  .process .section-tag::before { background: var(--rose); }
+  .process .section-title { color: var(--ivory); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: rgba(247,244,238,0.1);
+  }
+
+  .step {
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .step-circle {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--rose);
+    background: var(--charcoal);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    color: var(--ivory);
+  }
+
+  .step-desc {
+    font-size: 0.8rem;
+    color: rgba(247,244,238,0.45);
+    line-height: 1.7;
+  }
+
+  /* PORTFOLIO */
+  .portfolio {
+    padding: 7rem 5rem;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 8px;
+    margin-top: 3rem;
+  }
+
+  .port-item {
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .port-item:first-child { grid-row: 1 / 3; }
+
+  .port-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .port-label {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    background: rgba(247,244,238,0.92);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .port-label p {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  .port-label span {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  /* room illustrations in portfolio */
+  .room-pattern {
+    width: 100%;
+    height: 100%;
+    opacity: 0.3;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 7rem 5rem;
+    background: var(--cream);
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testi-card {
+    background: var(--warm-white);
+    padding: 2rem;
+    border-bottom: 2px solid var(--rose-light);
+  }
+
+  .testi-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+
+  .testi-quote::before {
+    content: '\201C';
+    color: var(--rose);
+    font-size: 2rem;
+    line-height: 0;
+    vertical-align: -0.5rem;
+    margin-right: 0.2rem;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .author-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--warm-white);
+    background: var(--charcoal);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  .author-city {
+    font-size: 0.7rem;
+    color: var(--light);
+    letter-spacing: 0.05em;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 7rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .contact-left .section-title { margin-top: 0.75rem; margin-bottom: 1.25rem; }
+
+  .contact-desc {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--mid);
+  }
+
+  .contact-row strong { color: var(--charcoal); font-weight: 500; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--cream);
+    border: 0.5px solid rgba(26,25,22,0.12);
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--rose);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    color: var(--ivory);
+    padding: 3.5rem 5rem 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 0.5px solid rgba(247,244,238,0.08);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--ivory);
+    margin-bottom: 1rem;
+  }
+
+  .footer-logo span { color: var(--rose); font-style: italic; }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: rgba(247,244,238,0.4);
+    line-height: 1.7;
+    max-width: 220px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.35);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .footer-col ul li a {
+    font-size: 0.85rem;
+    color: rgba(247,244,238,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--ivory); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(247,244,238,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-rose {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rose);
+    display: inline-block;
+    margin: 0 0.4rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .hero-btns { animation-delay: 0.55s; }
+  .hero-stats { animation-delay: 0.7s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 320px; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .services { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process { padding: 4rem 1.5rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .process-steps::before { display: none; }
+    .portfolio { padding: 4rem 1.5rem; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .port-item:first-child { grid-row: auto; }
+    .testimonials { padding: 4rem 1.5rem; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2.5rem; }
+    footer { padding: 3rem 1.5rem 1.5rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-text">Makaan <span>Makeover</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Interior Design Studio</div>
+    <h1>Transform Your<br><em>Makaan</em> Into<br>A Dream Home</h1>
+    <p class="hero-desc">We craft spaces that breathe beauty, warmth and purpose — blending modern elegance with the soul of Indian living.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Start Your Project</a>
+      <a href="#portfolio" class="btn-secondary">View Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">150+</div>
+        <div class="stat-label">Homes Designed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Happy Families</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-placeholder">
+      <!-- dot grid background -->
+      <svg class="grid-art" viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#1a1916">
+          <script>/* dots rendered inline */</script>
+        </g>
+      </svg>
+      <!-- room illustration -->
+      <div class="hero-room">
+        <svg class="room-svg" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- floor -->
+          <rect x="40" y="220" width="240" height="60" fill="#dcd8ce"/>
+          <!-- back wall -->
+          <rect x="40" y="60" width="240" height="160" fill="#ede9df"/>
+          <!-- left wall shade -->
+          <rect x="40" y="60" width="40" height="220" fill="#d8d4ca"/>
+          <!-- window -->
+          <rect x="160" y="80" width="80" height="90" fill="#c8dde8" opacity="0.7"/>
+          <line x1="200" y1="80" x2="200" y2="170" stroke="#aab8c0" stroke-width="1"/>
+          <line x1="160" y1="125" x2="240" y2="125" stroke="#aab8c0" stroke-width="1"/>
+          <rect x="158" y="78" width="84" height="94" fill="none" stroke="#b0b8bc" stroke-width="1.5"/>
+          <!-- sofa -->
+          <rect x="100" y="185" width="130" height="40" rx="4" fill="#c4857a" opacity="0.8"/>
+          <rect x="95" y="178" width="140" height="20" rx="3" fill="#c4857a"/>
+          <rect x="95" y="178" width="12" height="47" rx="2" fill="#b07268"/>
+          <rect x="223" y="178" width="12" height="47" rx="2" fill="#b07268"/>
+          <!-- cushions -->
+          <rect x="108" y="180" width="32" height="16" rx="3" fill="#f0ede6" opacity="0.9"/>
+          <rect x="148" y="180" width="32" height="16" rx="3" fill="#8a9e8c" opacity="0.8"/>
+          <rect x="188" y="180" width="32" height="16" rx="3" fill="#f0ede6" opacity="0.9"/>
+          <!-- coffee table -->
+          <rect x="130" y="235" width="80" height="8" rx="1" fill="#9a8878"/>
+          <rect x="138" y="243" width="4" height="18" fill="#9a8878"/>
+          <rect x="198" y="243" width="4" height="18" fill="#9a8878"/>
+          <!-- plant -->
+          <rect x="68" y="215" width="8" height="20" fill="#8a7060"/>
+          <ellipse cx="72" cy="210" rx="16" ry="20" fill="#8a9e8c"/>
+          <ellipse cx="64" cy="205" rx="10" ry="14" fill="#7a8e7c"/>
+          <ellipse cx="80" cy="207" rx="10" ry="13" fill="#9aae9c"/>
+          <!-- lamp -->
+          <rect x="242" y="175" width="4" height="50" fill="#9a8878"/>
+          <polygon points="230,175 258,175 252,155 236,155" fill="#f0ede6" stroke="#d0ccc4" stroke-width="1"/>
+          <!-- floor lines (perspective) -->
+          <line x1="40" y1="280" x2="160" y2="220" stroke="#c8c4ba" stroke-width="0.75"/>
+          <line x1="280" y1="280" x2="160" y2="220" stroke="#c8c4ba" stroke-width="0.75"/>
+          <line x1="80" y1="280" x2="160" y2="220" stroke="#c8c4ba" stroke-width="0.5" opacity="0.5"/>
+          <line x1="240" y1="280" x2="160" y2="220" stroke="#c8c4ba" stroke-width="0.5" opacity="0.5"/>
+          <!-- wall lines -->
+          <line x1="80" y1="60" x2="80" y2="220" stroke="#d0ccc4" stroke-width="0.5" opacity="0.5"/>
+          <line x1="160" y1="60" x2="160" y2="220" stroke="#d0ccc4" stroke-width="0.5" opacity="0.5"/>
+          <line x1="240" y1="60" x2="240" y2="220" stroke="#d0ccc4" stroke-width="0.5" opacity="0.5"/>
+          <!-- room outline -->
+          <rect x="40" y="60" width="240" height="220" fill="none" stroke="#b0aca4" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="hero-badge">
+        <span>Projects Delivered</span>
+        <p>150+</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Living Room Design</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Bedroom Interiors</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Modular Kitchen</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Full Home Makeover</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">False Ceiling</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Wardrobe Design</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Pooja Room</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Kids Room</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Living Room Design</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Bedroom Interiors</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Modular Kitchen</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Full Home Makeover</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">False Ceiling</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Wardrobe Design</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Pooja Room</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Kids Room</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+    </div>
+    <a href="#contact" class="section-link">All Services →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="14" width="32" height="22" rx="1" stroke="#C4857A" stroke-width="1.5"/>
+        <polyline points="4,14 20,4 36,14" stroke="#C4857A" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="16" y="26" width="8" height="10" stroke="#1a1916" stroke-width="1"/>
+      </svg>
+      <div class="service-name">Full Home<br>Interior Design</div>
+      <p class="service-desc">Complete transformation of your home — from concept to execution. Every room, every detail, perfectly curated.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="20" width="28" height="14" rx="1" stroke="#C4857A" stroke-width="1.5"/>
+        <rect x="6" y="14" width="28" height="8" rx="0" stroke="#C4857A" stroke-width="1.5"/>
+        <rect x="16" y="24" width="8" height="10" stroke="#1a1916" stroke-width="1"/>
+        <line x1="10" y1="9" x2="10" y2="14" stroke="#1a1916" stroke-width="1"/>
+        <line x1="20" y1="7" x2="20" y2="14" stroke="#1a1916" stroke-width="1"/>
+        <line x1="30" y1="9" x2="30" y2="14" stroke="#1a1916" stroke-width="1"/>
+      </svg>
+      <div class="service-name">Modular<br>Kitchen Design</div>
+      <p class="service-desc">Smart, functional kitchens tailored to Indian cooking habits. Maximum storage, minimal clutter.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="28" height="24" rx="1" stroke="#C4857A" stroke-width="1.5"/>
+        <rect x="12" y="18" width="16" height="16" rx="0" stroke="#1a1916" stroke-width="1"/>
+        <line x1="20" y1="10" x2="20" y2="34" stroke="#C4857A" stroke-width="0.75" opacity="0.5"/>
+        <circle cx="20" cy="14" r="2" fill="#C4857A"/>
+      </svg>
+      <div class="service-name">Bedroom &<br>Wardrobe Design</div>
+      <p class="service-desc">Peaceful, personalized bedrooms with smart storage solutions and premium finishes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="32" height="32" rx="1" stroke="#C4857A" stroke-width="1.5"/>
+        <line x1="4" y1="14" x2="36" y2="14" stroke="#1a1916" stroke-width="0.75" opacity="0.4"/>
+        <line x1="4" y1="26" x2="36" y2="26" stroke="#1a1916" stroke-width="0.75" opacity="0.4"/>
+        <line x1="14" y1="4" x2="14" y2="36" stroke="#1a1916" stroke-width="0.75" opacity="0.4"/>
+        <line x1="26" y1="4" x2="26" y2="36" stroke="#1a1916" stroke-width="0.75" opacity="0.4"/>
+        <rect x="14" y="14" width="12" height="12" fill="#C4857A" opacity="0.3"/>
+      </svg>
+      <div class="service-name">False Ceiling &<br>Lighting Design</div>
+      <p class="service-desc">Dramatic ceiling designs with ambient, accent and task lighting to set the perfect mood.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="16" r="8" stroke="#C4857A" stroke-width="1.5"/>
+        <path d="M14 28 Q20 22 26 28 Q32 34 38 34" stroke="#1a1916" stroke-width="1" fill="none"/>
+        <path d="M2 34 Q8 28 14 28" stroke="#1a1916" stroke-width="1" fill="none"/>
+        <circle cx="20" cy="16" r="3" fill="#C4857A" opacity="0.4"/>
+      </svg>
+      <div class="service-name">Pooja Room<br>Design</div>
+      <p class="service-desc">Sacred spaces designed with devotion — traditional aesthetics blended with modern craftsmanship.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="10" height="10" rx="1" stroke="#C4857A" stroke-width="1.5"/>
+        <rect x="22" y="8" width="10" height="10" rx="1" stroke="#1a1916" stroke-width="1"/>
+        <rect x="8" y="22" width="10" height="10" rx="1" stroke="#1a1916" stroke-width="1"/>
+        <rect x="22" y="22" width="10" height="10" rx="1" stroke="#C4857A" stroke-width="1.5"/>
+      </svg>
+      <div class="service-name">3D Design &<br>Visualization</div>
+      <p class="service-desc">See your home before it's built. Photorealistic 3D renders so you can approve every detail.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-tag">How We Work</div>
+  <h2 class="section-title">Our Simple Process</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-circle">1</div>
+      <div class="step-name">Consultation</div>
+      <p class="step-desc">We understand your vision, budget and lifestyle in a free consultation call or home visit.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">2</div>
+      <div class="step-name">Design & 3D</div>
+      <p class="step-desc">Our designers create layouts, mood boards and 3D renders for your approval.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">3</div>
+      <div class="step-name">Execution</div>
+      <p class="step-desc">Our skilled team brings the design to life with quality materials and craftsmanship.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">4</div>
+      <div class="step-name">Handover</div>
+      <p class="step-desc">We deliver your dream home on time, clean and complete — ready to move in.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">Our Work</div>
+      <h2 class="section-title">Recent Projects</h2>
+    </div>
+    <a href="#contact" class="section-link">View All →</a>
+  </div>
+  <div class="portfolio-grid">
+    <div class="port-item" style="background:#dcd6cc;">
+      <div class="port-content">
+        <svg viewBox="0 0 300 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" opacity="0.4">
+          <rect x="20" y="20" width="260" height="460" fill="#c8c2b6"/>
+          <rect x="60" y="60" width="120" height="160" fill="#b8dde8" opacity="0.6"/>
+          <rect x="60" y="60" width="120" height="160" fill="none" stroke="#a0a8b0" stroke-width="1"/>
+          <rect x="40" y="280" width="220" height="60" rx="4" fill="#c4857a" opacity="0.6"/>
+          <rect x="40" y="268" width="220" height="20" rx="3" fill="#c4857a" opacity="0.8"/>
+          <ellipse cx="80" cy="370" rx="30" ry="40" fill="#8a9e8c" opacity="0.7"/>
+          <rect x="65" y="340" width="10" height="60" fill="#7a8060" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="port-label">
+        <span>Living Room</span>
+        <p>Modern Comfort</p>
+      </div>
+    </div>
+    <div class="port-item" style="background:#e0dbd2;">
+      <div class="port-content">
+        <svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" opacity="0.4">
+          <rect x="10" y="10" width="180" height="240" fill="#d4cec6"/>
+          <rect x="30" y="40" width="140" height="80" rx="3" fill="#b8a898" opacity="0.8"/>
+          <rect x="50" y="48" width="40" height="64" rx="2" fill="#9a8878"/>
+          <rect x="100" y="48" width="60" height="64" rx="2" fill="#9a8878" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="port-label">
+        <span>Kitchen</span>
+        <p>Modular Style</p>
+      </div>
+    </div>
+    <div class="port-item" style="background:#e8e2d8;">
+      <div class="port-content">
+        <svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" opacity="0.4">
+          <rect x="10" y="10" width="180" height="240" fill="#dcd8ce"/>
+          <rect x="20" y="80" width="160" height="100" rx="4" fill="#c4857a" opacity="0.5"/>
+          <rect x="20" y="68" width="160" height="20" rx="3" fill="#c4857a" opacity="0.7"/>
+          <rect x="30" y="190" width="60" height="40" fill="#b0a898" opacity="0.7"/>
+          <rect x="110" y="190" width="60" height="40" fill="#b0a898" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="port-label">
+        <span>Bedroom</span>
+        <p>Serene Retreat</p>
+      </div>
+    </div>
+    <div class="port-item" style="background:#d8e2d8;" >
+      <div class="port-content">
+        <svg viewBox="0 0 200 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" opacity="0.4">
+          <rect x="10" y="10" width="180" height="240" fill="#ccd8cc"/>
+          <circle cx="100" cy="80" r="40" fill="#8a9e8c" opacity="0.6"/>
+          <rect x="60" y="130" width="80" height="100" rx="2" fill="#7a8e7c" opacity="0.5"/>
+          <rect x="80" y="115" width="8" height="120" fill="#6a7e6c" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="port-label">
+        <span>Pooja Room</span>
+        <p>Sacred Space</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-tag">Happy Clients</div>
+  <h2 class="section-title">What Families Say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-quote">Makaan Makeover turned our empty flat into a home that feels like us. The team understood exactly what we wanted and delivered beyond expectations.</p>
+      <div class="testi-author">
+        <div class="author-avatar">RG</div>
+        <div>
+          <div class="author-name">Rahul Gupta</div>
+          <div class="author-city">3BHK, Lucknow</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">Very professional team. They finished our kitchen and living room in just 45 days. The quality of work is excellent and pricing was very transparent.</p>
+      <div class="testi-author">
+        <div class="author-avatar">PS</div>
+        <div>
+          <div class="author-name">Priya Sharma</div>
+          <div class="author-city">2BHK, Kanpur</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">The 3D design they showed us before starting was exactly what got delivered. No surprises, only happiness. Our guests always compliment our home now.</p>
+      <div class="testi-author">
+        <div class="author-avatar">AV</div>
+        <div>
+          <div class="author-name">Ankit Verma</div>
+          <div class="author-city">4BHK, Agra</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Let's Design<br>Your Dream Home</h2>
+    <p class="contact-desc">Book a free consultation today. Our designer will visit your home, understand your needs and give you a detailed quote — completely free of charge.</p>
+    <div class="contact-info">
+      <div class="contact-row">📞 <strong>+91 98765 43210</strong></div>
+      <div class="contact-row">✉️ <strong>hello@makaan-makeover.in</strong></div>
+      <div class="contact-row">📍 <strong>Your City, Uttar Pradesh</strong></div>
+      <div class="contact-row">🕐 Mon–Sat, 10am – 7pm</div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Ramesh Kumar">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Property Type</label>
+        <select>
+          <option>Select property type</option>
+          <option>1 BHK Flat</option>
+          <option>2 BHK Flat</option>
+          <option>3 BHK Flat</option>
+          <option>4 BHK / Villa</option>
+          <option>Commercial Space</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Budget Range</label>
+        <select>
+          <option>Select your budget</option>
+          <option>₹1 – 3 Lakh</option>
+          <option>₹3 – 7 Lakh</option>
+          <option>₹7 – 15 Lakh</option>
+          <option>₹15 Lakh+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Project</label>
+        <textarea placeholder="What rooms do you want to redesign? Any specific style preferences?"></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; padding:1rem; font-size:0.8rem; cursor:pointer;" onclick="alert('Thank you! We will call you within 24 hours.')">Book Free Consultation →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Makaan <span>Makeover</span></div>
+      <p class="footer-tagline">Transforming houses into homes across India — one beautiful space at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Full Home Design</a></li>
+        <li><a href="#">Modular Kitchen</a></li>
+        <li><a href="#">Bedroom Design</a></li>
+        <li><a href="#">False Ceiling</a></li>
+        <li><a href="#">Pooja Room</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Testimonials</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Makaan Makeover<span class="footer-rose"></span>All rights reserved</span>
+    <span class="footer-copy">Designed with care for Indian homes</span>
+  </div>
+</footer>
+
+</body>
+</html>
